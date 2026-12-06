@@ -1,561 +1,419 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#080d18">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>FOOTBALL LIFE — Player Career</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b12" />
+  <meta name="description" content="Football Life — Vis ta carrière de footballeur." />
+  <title>FOOTBALL LIFE — Career Mode</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
 
+<body>
 <div id="app">
 
-  <!-- EN-TÊTE -->
+  <!-- HEADER -->
   <header id="top-bar">
-    <div class="brand" data-go="hub-screen" role="button" tabindex="0">
-      <span class="brand-icon" aria-hidden="true">⚽</span>
-      <div>
-        <strong>FOOTBALL LIFE</strong>
-        <small>PLAYER CAREER</small>
-      </div>
+    <div>
+      <h1>FOOTBALL LIFE</h1>
+      <small>CAREER MODE</small>
     </div>
-    <div class="top-bar-actions">
-      <div id="hud" aria-live="polite">Aucune carrière</div>
-      <button type="button" class="icon-btn" data-go="settings-screen" aria-label="Paramètres">⚙️</button>
-    </div>
+    <div id="hud">Aucune carrière</div>
   </header>
 
   <main id="screen-container">
 
-    <!-- 1. ACCUEIL -->
+    <!-- ACCUEIL -->
     <section id="home-screen" class="screen active">
       <div class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <span class="eyebrow">YOUR LIFE. YOUR CAREER.</span>
-          <h1>DEVENEZ<br>UNE LÉGENDE.</h1>
-          <p>Construis ta carrière, fais tes choix et écris ton histoire.</p>
-          <div class="hero-actions">
-            <button type="button" id="btn-new-career" class="btn-primary">NOUVELLE CARRIÈRE</button>
-            <button type="button" id="btn-continue" class="btn-secondary">CONTINUER</button>
-          </div>
+        <span class="badge">MODE CARRIÈRE</span>
+        <h2>TON HISTOIRE.<br>TON DESTIN.</h2>
+        <p>
+          Commence au bas de l'échelle, progresse,
+          gagne ta place et deviens une légende du football.
+        </p>
+
+        <div class="box">
+          <h3>⚽ Une carrière sans limites</h3>
+          <p>Entraîne-toi, joue, signe des contrats, change de club et construis ta légende.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btn-new-career" class="btn primary">
+            Nouvelle carrière
+          </button>
+          <button type="button" id="btn-continue" class="btn secondary">
+            Continuer
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2. CRÉATION DU JOUEUR -->
+    <!-- CRÉATION DU JOUEUR -->
     <section id="create-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">COMMENCEMENT</span>
-        <h2>Créer mon joueur</h2>
-      </div>
+      <span class="badge">NOUVEAU JOUEUR</span>
+      <h2>Créer ton joueur</h2>
+      <p class="sub-info">Personnalise ton profil avant de commencer ton aventure.</p>
 
       <form id="create-form">
-        <div class="form-group">
-          <label for="player-name">Nom du joueur</label>
-          <input id="player-name" type="text" placeholder="Ex : Léo Benzema" maxlength="20" autocomplete="off" required>
-        </div>
 
-        <div class="form-group">
-          <label for="player-position">Poste</label>
+        <label>
+          Nom du joueur
+          <input type="text" id="player-name" placeholder="Ex : Brahim" maxlength="24" required />
+        </label>
+
+        <label>
+          Club de départ
+          <input type="text" id="player-club" placeholder="Ex : FC Espoir" maxlength="35" />
+        </label>
+
+        <label>
+          Poste
           <select id="player-position">
             <option value="ATT">Attaquant (ATT)</option>
-            <option value="MOC">Milieu offensif (MOC)</option>
-            <option value="MC">Milieu central (MC)</option>
-            <option value="MDC">Milieu défensif (MDC)</option>
-            <option value="DC">Défenseur central (DC)</option>
-            <option value="DD">Défenseur droit (DD)</option>
-            <option value="DG">Défenseur gauche (DG)</option>
-            <option value="G">Gardien (G)</option>
+            <option value="MIL">Milieu (MIL)</option>
+            <option value="DEF">Défenseur (DEF)</option>
           </select>
-        </div>
+        </label>
 
-        <div class="form-group">
-          <label for="player-foot">Pied préféré</label>
+        <label>
+          Pied fort
           <select id="player-foot">
-            <option value="Droit">Pied droit</option>
-            <option value="Gauche">Pied gauche</option>
+            <option value="Droit">Droit</option>
+            <option value="Gauche">Gauche</option>
           </select>
+        </label>
+
+        <div class="box">
+          <h3>Ton objectif</h3>
+          <p>Construis ta carrière saison après saison et essaie d'atteindre le sommet.</p>
         </div>
 
-        <button type="submit" class="btn-primary">COMMENCER MA CARRIÈRE</button>
+        <div class="actions">
+          <button type="submit" class="btn primary">Lancer la carrière</button>
+          <button type="button" class="btn ghost" data-go="home-screen">Retour</button>
+        </div>
       </form>
     </section>
 
-    <!-- 3. TABLEAU DE BORD (HUB) -->
+    <!-- TABLEAU DE BORD -->
     <section id="hub-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">MON ESPACE</span>
-        <h2>Tableau de bord</h2>
-      </div>
 
-      <div id="player-card" class="player-card"></div>
+      <span class="badge">TABLEAU DE BORD</span>
+      <h2>Mon espace</h2>
 
-      <div class="dashboard-grid">
-        <button type="button" class="dashboard-card" data-go="week-screen">
-          <span aria-hidden="true">📅</span>
-          <strong>Ma semaine</strong>
-          <small>Organiser mon programme</small>
-        </button>
+      <div id="player-card"></div>
 
-        <button type="button" class="dashboard-card" data-go="training-screen">
-          <span aria-hidden="true">🏋️</span>
-          <strong>Entraînement</strong>
-          <small>Développer mes capacités</small>
-        </button>
-
-        <button type="button" class="dashboard-card highlight" data-go="match-screen">
-          <span aria-hidden="true">⚽</span>
-          <strong>Match</strong>
-          <small>Jouer la rencontre</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="career-screen">
-          <span aria-hidden="true">🏆</span>
-          <strong>Ma carrière</strong>
-          <small>Statistiques et progression</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="club-screen">
-          <span aria-hidden="true">🛡️</span>
-          <strong>Mon club</strong>
-          <small>Effectif et infos équipe</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="objectives-screen">
-          <span aria-hidden="true">🎯</span>
-          <strong>Objectifs</strong>
-          <small>Missions de la saison</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="life-screen">
-          <span aria-hidden="true">🏠</span>
-          <strong>Ma vie</strong>
-          <small>Gérer mon quotidien</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="social-screen">
-          <span aria-hidden="true">📱</span>
-          <strong>Réseaux sociaux</strong>
-          <small>Développer ma popularité</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="season-screen">
-          <span aria-hidden="true">📊</span>
-          <strong>Ma saison</strong>
-          <small>Résultats et classement</small>
-        </button>
-
-        <button type="button" class="dashboard-card" data-go="upgrade-screen">
-          <span aria-hidden="true">⭐</span>
-          <strong>Améliorations</strong>
-          <small>Dépenser mes points</small>
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. SEMAINE -->
-    <section id="week-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">ORGANISATION</span>
-        <h2>Ma semaine</h2>
-        <p>Organise tes journées avant le prochain match.</p>
-      </div>
-
-      <div class="week-summary">
+      <div class="status-grid">
         <div>
-          <small>SEMAINE</small>
-          <strong id="week-number">1</strong>
+          <span>⭐ Niveau</span>
+          <strong id="dashboard-level">1</strong>
         </div>
         <div>
-          <small>PROCHAIN MATCH</small>
-          <strong id="next-match">Dimanche</strong>
+          <span>⚽ GEN</span>
+          <strong id="dashboard-overall">50</strong>
+        </div>
+        <div>
+          <span>⚡ Énergie</span>
+          <strong id="dashboard-energy">100</strong>
+        </div>
+        <div>
+          <span>💰 Argent</span>
+          <strong id="dashboard-money">0 €</strong>
         </div>
       </div>
 
-      <div id="week-status" class="status-grid">
-        <div><small>Énergie</small><strong id="week-energy">100%</strong></div>
-        <div><small>Forme</small><strong id="week-form">100%</strong></div>
-        <div><small>Moral</small><strong id="week-morale">100%</strong></div>
-        <div><small>Fatigue</small><strong id="week-fatigue">0%</strong></div>
-      </div>
+      <h3>Mon quotidien</h3>
+      <nav class="hub-menu">
+        <button type="button" class="btn primary" data-go="training-screen">🏋️ Entraînement</button>
+        <button type="button" class="btn secondary" data-go="match-screen">⚽ Jouer un match</button>
+        <button type="button" class="btn secondary" data-go="week-screen">📅 Programme</button>
+        <button type="button" class="btn secondary" data-go="life-screen">📱 Vie & Réseaux</button>
+        <button type="button" class="btn secondary" data-go="career-screen">📊 Carrière & Stats</button>
+        <button type="button" class="btn secondary" data-go="club-screen">🏟️ Mon club</button>
+        <button type="button" class="btn secondary" data-go="transfer-screen">🔄 Transferts</button>
+        <button type="button" class="btn secondary" data-go="trophy-screen">🏆 Palmarès</button>
+        <button type="button" class="btn ghost" id="btn-reset-save">Réinitialiser</button>
+      </nav>
 
-      <div class="section-heading">
-        <h3>Programme de la semaine</h3>
-      </div>
-
-      <div id="week-days">
-        <article class="day-card">
-          <label for="day-monday"><strong>Lundi</strong></label>
-          <select id="day-monday" data-day="monday">
-            <option value="rest">😴 Repos</option>
-            <option value="pace">🏃 Vitesse</option>
-            <option value="shooting">🎯 Tir</option>
-            <option value="passing">⚽ Passe</option>
-            <option value="dribbling">🔥 Dribble</option>
-            <option value="defending">🛡️ Défense</option>
-            <option value="physical">💪 Physique</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card">
-          <label for="day-tuesday"><strong>Mardi</strong></label>
-          <select id="day-tuesday" data-day="tuesday">
-            <option value="rest">😴 Repos</option>
-            <option value="pace">🏃 Vitesse</option>
-            <option value="shooting">🎯 Tir</option>
-            <option value="passing">⚽ Passe</option>
-            <option value="dribbling">🔥 Dribble</option>
-            <option value="defending">🛡️ Défense</option>
-            <option value="physical">💪 Physique</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card">
-          <label for="day-wednesday"><strong>Mercredi</strong></label>
-          <select id="day-wednesday" data-day="wednesday">
-            <option value="rest">😴 Repos</option>
-            <option value="pace">🏃 Vitesse</option>
-            <option value="shooting">🎯 Tir</option>
-            <option value="passing">⚽ Passe</option>
-            <option value="dribbling">🔥 Dribble</option>
-            <option value="defending">🛡️ Défense</option>
-            <option value="physical">💪 Physique</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card">
-          <label for="day-thursday"><strong>Jeudi</strong></label>
-          <select id="day-thursday" data-day="thursday">
-            <option value="rest">😴 Repos</option>
-            <option value="pace">🏃 Vitesse</option>
-            <option value="shooting">🎯 Tir</option>
-            <option value="passing">⚽ Passe</option>
-            <option value="dribbling">🔥 Dribble</option>
-            <option value="defending">🛡️ Défense</option>
-            <option value="physical">💪 Physique</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card">
-          <label for="day-friday"><strong>Vendredi</strong></label>
-          <select id="day-friday" data-day="friday">
-            <option value="rest">😴 Repos</option>
-            <option value="pace">🏃 Vitesse</option>
-            <option value="shooting">🎯 Tir</option>
-            <option value="passing">⚽ Passe</option>
-            <option value="dribbling">🔥 Dribble</option>
-            <option value="defending">🛡️ Défense</option>
-            <option value="physical">💪 Physique</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card">
-          <label for="day-saturday"><strong>Samedi</strong></label>
-          <select id="day-saturday" data-day="saturday">
-            <option value="rest">😴 Repos</option>
-            <option value="light">⚡ Entraînement léger</option>
-            <option value="social">📱 Réseaux sociaux</option>
-            <option value="friends">👥 Voir des amis</option>
-            <option value="party">🎉 Sortie</option>
-          </select>
-        </article>
-
-        <article class="day-card match-day">
-          <strong>Dimanche</strong>
-          <span>⚽ JOUR DE MATCH</span>
-        </article>
-      </div>
-
-      <button type="button" id="btn-confirm-week" class="btn-primary">VALIDER MA SEMAINE</button>
     </section>
 
-    <!-- 5. ENTRAÎNEMENT -->
+    <!-- ENTRAÎNEMENT -->
     <section id="training-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">DÉVELOPPEMENT</span>
-        <h2>Entraînement</h2>
-      </div>
+      <span class="badge">CENTRE D'ENTRAÎNEMENT</span>
+      <h2>Entraînement</h2>
 
-      <div id="energy-info" class="info-banner"></div>
+      <p id="energy-info"></p>
+
+      <div class="box">
+        <h3>Développe tes compétences</h3>
+        <p>Chaque séance améliore tes capacités mais consomme de l'énergie.</p>
+      </div>
 
       <div class="training-grid">
-        <button type="button" data-train="pace">🏃 Vitesse</button>
-        <button type="button" data-train="shooting">🎯 Tir</button>
-        <button type="button" data-train="passing">⚽ Passe</button>
-        <button type="button" data-train="dribbling">🔥 Dribble</button>
-        <button type="button" data-train="defending">🛡️ Défense</button>
-        <button type="button" data-train="physical">💪 Physique</button>
+        <button type="button" class="btn primary" data-train="pace">⚡ Vitesse</button>
+        <button type="button" class="btn primary" data-train="shooting">🎯 Tir</button>
+        <button type="button" class="btn primary" data-train="passing">🤝 Passe</button>
+        <button type="button" class="btn primary" data-train="dribbling">🌀 Dribble</button>
+        <button type="button" class="btn primary" data-train="defending">🛡️ Défense</button>
+        <button type="button" class="btn primary" data-train="physical">💪 Physique</button>
       </div>
 
-      <button type="button" id="btn-rest" class="btn-secondary">😴 SE REPOSER</button>
+      <h3>Récupération</h3>
+      <div class="box">
+        <p>Le repos permet de récupérer de l'énergie avant les prochaines échéances.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-rest" class="btn secondary">Repos (+Énergie)</button>
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
     </section>
 
-    <!-- 6. MATCH -->
+    <!-- SEMAINE -->
+    <section id="week-screen" class="screen">
+      <span class="badge">CALENDRIER</span>
+      <h2>Programme hebdomadaire</h2>
+
+      <h3>Semaine <span id="week-number">1</span></h3>
+      <p id="next-match" class="sub-info"></p>
+
+      <div id="week-days" class="week-grid"></div>
+
+      <div class="box">
+        <h3>Gestion de la semaine</h3>
+        <p>Organise tes entraînements et ta récupération pour arriver prêt au prochain match.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-confirm-week" class="btn primary">VALIDER MA SEMAINE</button>
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
+    </section>
+
+    <!-- VIE ET RÉSEAUX -->
+    <section id="life-screen" class="screen">
+      <span class="badge">HORS TERRAIN</span>
+      <h2>Vie & Réseaux sociaux</h2>
+
+      <div id="life-profile"></div>
+      <p id="life-consequences" class="sub-info"></p>
+
+      <h3>Vie sociale</h3>
+      <div class="actions">
+        <button type="button" class="btn secondary" data-life="friends">Voir des amis (-15 €)</button>
+        <button type="button" class="btn secondary" data-life="party">Sortie (-50 €)</button>
+        <button type="button" class="btn secondary" data-life="social">Réseaux sociaux</button>
+      </div>
+
+      <h3>Publier une actualité</h3>
+      <div class="actions">
+        <button type="button" class="btn primary" data-post="training">Post Entraînement</button>
+        <button type="button" class="btn primary" data-post="match">Post Match</button>
+        <button type="button" class="btn primary" data-post="victory">Post Victoire</button>
+        <button type="button" class="btn secondary" data-post="personal">Post Perso</button>
+      </div>
+
+      <div class="box">
+        <h3>Profil social</h3>
+        <div class="social-stats">
+          <p>Nom : <strong id="social-player-name">-</strong></p>
+          <p>Abonnés : <strong id="social-followers">0</strong></p>
+          <p>Popularité : <strong id="social-popularity">0</strong></p>
+          <p>Publications : <strong id="social-posts">0</strong></p>
+        </div>
+      </div>
+
+      <h3>Actualités</h3>
+      <div id="social-feed"></div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
+    </section>
+
+    <!-- CARRIÈRE ET STATISTIQUES -->
+    <section id="career-screen" class="screen">
+      <span class="badge">PROGRESSION</span>
+      <h2>Carrière & Statistiques</h2>
+
+      <div class="box">
+        <p>Saison <strong id="season-name">2026/2027</strong></p>
+        <p>Journée <strong id="season-round">1</strong></p>
+        <p>Niveau <strong id="player-level">1</strong></p>
+        <p>XP <strong id="player-xp">0/100</strong></p>
+        <p>GEN <strong id="player-overall">50</strong></p>
+      </div>
+
+      <h3>Progression générale</h3>
+      <div id="career-progress" class="box"></div>
+
+      <h3>Statistiques de carrière</h3>
+      <div id="career-statistics" class="box"></div>
+
+      <h3>État de la carrière</h3>
+      <div id="week-status" class="status-grid"></div>
+
+      <h3>Points d'amélioration (<span id="available-points">0</span>)</h3>
+      <div class="upgrade-list">
+
+        <div class="upgrade-row">
+          <span>Vitesse : <strong id="upgrade-pace">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="pace">+1</button>
+        </div>
+
+        <div class="upgrade-row">
+          <span>Tir : <strong id="upgrade-shooting">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="shooting">+1</button>
+        </div>
+
+        <div class="upgrade-row">
+          <span>Passe : <strong id="upgrade-passing">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="passing">+1</button>
+        </div>
+
+        <div class="upgrade-row">
+          <span>Dribble : <strong id="upgrade-dribbling">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="dribbling">+1</button>
+        </div>
+
+        <div class="upgrade-row">
+          <span>Défense : <strong id="upgrade-defending">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="defending">+1</button>
+        </div>
+
+        <div class="upgrade-row">
+          <span>Physique : <strong id="upgrade-physical">50</strong></span>
+          <button type="button" class="btn primary" data-upgrade="physical">+1</button>
+        </div>
+
+      </div>
+
+      <h3>Historique</h3>
+      <div id="career-history-detail" class="box"></div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
+    </section>
+
+    <!-- MATCH -->
     <section id="match-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">JOUR DE MATCH</span>
-        <h2>La rencontre</h2>
+      <span class="badge">JOUR DE MATCH</span>
+      <h2>Match en cours</h2>
+
+      <div class="box">
+        <p id="match-opponent">Prochain adversaire</p>
+        <p id="match-venue">Championnat</p>
       </div>
 
       <div id="match-scoreboard">
-        <div id="match-teams">MON ÉQUIPE VS ADVERSAIRE</div>
-        <div id="match-score">0 - 0</div>
-        <div id="match-minute">0'</div>
+        <span id="match-score">0 - 0</span>
+        <span id="match-minute">0'</span>
       </div>
 
-      <div id="match-pitch">
-        <div id="pitch-view">
-          <div class="pitch-lines"></div>
-          <div id="player-camera">
-            <div id="opponents"></div>
-            <div id="teammates"></div>
-            <div id="ball"></div>
-          </div>
-          <div class="camera-label">VUE À LA PREMIÈRE PERSONNE</div>
-        </div>
+      <p id="situation-description" class="sub-info"></p>
+
+      <h3>Choisis ton action</h3>
+      <div id="match-choices" class="actions"></div>
+
+      <div id="match-log"></div>
+
+      <div id="match-controls" class="actions">
+        <button type="button" class="btn primary" data-action="pass">Passe</button>
+        <button type="button" class="btn primary" data-action="dribble">Dribble</button>
+        <button type="button" class="btn secondary" data-action="shoot">Tir</button>
       </div>
 
-      <div id="match-situation">
-        <p id="situation-description" aria-live="polite">Le match va commencer.</p>
-        <div id="match-choices"></div>
-      </div>
-
-      <div id="match-log" aria-live="polite"></div>
-
-      <div id="match-controls">
-        <button type="button" data-action="pass">PASSE</button>
-        <button type="button" data-action="dribble">DRIBBLE</button>
-        <button type="button" data-action="shoot">TIR</button>
-      </div>
-
-      <button type="button" id="btn-end-match" class="btn-danger">TERMINER LE MATCH</button>
-    </section>
-
-    <!-- 7. VIE PERSONNELLE -->
-    <section id="life-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">HORS DU TERRAIN</span>
-        <h2>Ma vie</h2>
-      </div>
-
-      <div id="life-profile" class="player-card"></div>
-
-      <div class="dashboard-grid">
-        <button type="button" data-life="rest">😴 Repos</button>
-        <button type="button" data-life="friends">👥 Voir des amis</button>
-        <button type="button" data-life="party">🎉 Sortir</button>
-        <button type="button" data-life="home">🏠 Rester chez soi</button>
-      </div>
-
-      <div id="life-consequences" aria-live="polite"></div>
-    </section>
-
-    <!-- 8. RÉSEAUX SOCIAUX -->
-    <section id="social-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">POPULARITÉ</span>
-        <h2>Réseaux sociaux</h2>
-      </div>
-
-      <div class="social-profile">
-        <div class="social-avatar" aria-hidden="true">👤</div>
-        <div>
-          <strong id="social-player-name">Mon joueur</strong>
-          <small>Compte officiel ✓</small>
-        </div>
-      </div>
-
-      <div class="status-grid">
-        <div><small>Abonnés</small><strong id="social-followers">0</strong></div>
-        <div><small>Popularité</small><strong id="social-popularity">0</strong></div>
-        <div><small>Publications</small><strong id="social-posts">0</strong></div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Publier quelque chose</h3>
-      </div>
-
-      <div id="social-actions">
-        <button type="button" data-post="training">📸 Photo d'entraînement</button>
-        <button type="button" data-post="match">⚽ Photo après le match</button>
-        <button type="button" data-post="personal">📱 Moment personnel</button>
-        <button type="button" data-post="victory">🏆 Célébrer une victoire</button>
-      </div>
-
-      <div id="social-feed"></div>
-    </section>
-
-    <!-- 9. SAISON -->
-    <section id="season-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">COMPÉTITION</span>
-        <h2>Ma saison</h2>
-      </div>
-
-      <div class="season-summary">
-        <div><small>Saison</small><strong id="season-name">2026/2027</strong></div>
-        <div><small>Journée</small><strong id="season-round">1</strong></div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Mes statistiques</h3>
-      </div>
-      <div id="career-statistics"></div>
-
-      <div class="section-heading">
-        <h3>Classement</h3>
-      </div>
-      <div id="season-table"></div>
-
-      <div class="section-heading">
-        <h3>Calendrier et résultats</h3>
-      </div>
-      <div id="career-history"></div>
-    </section>
-
-    <!-- 10. CARRIÈRE -->
-    <section id="career-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">MON PARCOURS</span>
-        <h2>Ma carrière</h2>
-      </div>
-
-      <div id="career-profile" class="player-card"></div>
-
-      <div class="status-grid">
-        <div><small>Niveau</small><strong id="player-level">1</strong></div>
-        <div><small>XP</small><strong id="player-xp">0</strong></div>
-        <div><small>Points</small><strong id="upgrade-points">0</strong></div>
-        <div><small>Général</small><strong id="player-overall">50</strong></div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Progression</h3>
-      </div>
-      <div id="career-progress"></div>
-
-      <div class="section-heading">
-        <h3>Historique</h3>
-      </div>
-      <div id="career-history-detail"></div>
-    </section>
-
-    <!-- 11. AMÉLIORATIONS -->
-    <section id="upgrade-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">ÉVOLUTION</span>
-        <h2>Améliorer mon joueur</h2>
-        <p>Utilise les points gagnés en montant de niveau.</p>
-      </div>
-
-      <div class="upgrade-balance">
-        <small>POINTS DISPONIBLES</small>
-        <strong id="available-points">0</strong>
-      </div>
-
-      <div id="upgrade-list">
-        <article class="upgrade-item">
-          <div><strong>🏃 Vitesse</strong><small id="upgrade-pace">50</small></div>
-          <button type="button" data-upgrade="pace">+1 POINT</button>
-        </article>
-        <article class="upgrade-item">
-          <div><strong>🎯 Tir</strong><small id="upgrade-shooting">50</small></div>
-          <button type="button" data-upgrade="shooting">+1 POINT</button>
-        </article>
-        <article class="upgrade-item">
-          <div><strong>⚽ Passe</strong><small id="upgrade-passing">50</small></div>
-          <button type="button" data-upgrade="passing">+1 POINT</button>
-        </article>
-        <article class="upgrade-item">
-          <div><strong>🔥 Dribble</strong><small id="upgrade-dribbling">50</small></div>
-          <button type="button" data-upgrade="dribbling">+1 POINT</button>
-        </article>
-        <article class="upgrade-item">
-          <div><strong>🛡️ Défense</strong><small id="upgrade-defending">50</small></div>
-          <button type="button" data-upgrade="defending">+1 POINT</button>
-        </article>
-        <article class="upgrade-item">
-          <div><strong>💪 Physique</strong><small id="upgrade-physical">50</small></div>
-          <button type="button" data-upgrade="physical">+1 POINT</button>
-        </article>
+      <div class="actions">
+        <button type="button" id="btn-end-match" class="btn ghost">Terminer / Quitter</button>
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
       </div>
     </section>
 
-    <!-- 12. OBJECTIFS -->
-    <section id="objectives-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">MISSIONS</span>
-        <h2>Mes objectifs</h2>
-      </div>
-      <div id="objectives-list"></div>
-    </section>
-
-    <!-- 13. CLUB -->
+    <!-- CLUB -->
     <section id="club-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">MON ÉQUIPE</span>
-        <h2>Mon club</h2>
+      <span class="badge">ESPACE CLUB</span>
+      <h2>Mon club</h2>
+
+      <div class="box">
+        <h3>Informations du club</h3>
+        <p>Club : <strong id="club-name">-</strong></p>
+        <p>Statut : <strong id="club-status">Joueur</strong></p>
+        <p>Poste : <strong id="club-position">-</strong></p>
+        <p>Numéro : <strong id="club-number">-</strong></p>
       </div>
-      <div id="club-information"></div>
-      <div id="club-players"></div>
+
+      <h3>Vie au club</h3>
+      <div class="box">
+        <p>Travaille pour gagner la confiance de ton entraîneur et obtenir davantage de temps de jeu.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
     </section>
 
-    <!-- 14. PARAMÈTRES -->
-    <section id="settings-screen" class="screen">
-      <div class="section-heading">
-        <span class="eyebrow">CONFIGURATION</span>
-        <h2>Paramètres</h2>
-        <p>Gestion de ta sauvegarde locale.</p>
+    <!-- TRANSFERTS -->
+    <section id="transfer-screen" class="screen">
+      <span class="badge">MARCHÉ DES TRANSFERTS</span>
+      <h2>Transferts</h2>
+
+      <div class="box">
+        <h3>Situation contractuelle</h3>
+        <p>Club actuel : <strong id="transfer-current-club">-</strong></p>
+        <p>Statut : <strong id="transfer-status">Sous contrat</strong></p>
+        <p>Valeur estimée : <strong id="transfer-value">-</strong></p>
       </div>
-      <div class="settings-actions">
-        <button type="button" id="btn-reset-save" class="btn-danger">🗑️ RÉINITIALISER MA CARRIÈRE</button>
+
+      <h3>Opportunités</h3>
+      <div id="transfer-offers" class="upgrade-list">
+        <p class="sub-info">Aucune offre disponible pour le moment.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
+      </div>
+    </section>
+
+    <!-- PALMARÈS -->
+    <section id="trophy-screen" class="screen">
+      <span class="badge">HONNEURS</span>
+      <h2>Palmarès</h2>
+
+      <div class="status-grid">
+        <div>
+          <span>🏆 Trophées</span>
+          <strong id="trophy-count">0</strong>
+        </div>
+        <div>
+          <span>🥇 Récompenses</span>
+          <strong id="award-count">0</strong>
+        </div>
+      </div>
+
+      <h3>Mes trophées</h3>
+      <div id="trophy-list" class="box">
+        Aucun trophée remporté pour le moment.
+      </div>
+
+      <h3>Mes récompenses</h3>
+      <div id="award-list" class="box">
+        Continue ta carrière pour obtenir des récompenses.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" data-go="hub-screen">Retour</button>
       </div>
     </section>
 
   </main>
 
-  <!-- NAVIGATION DU BAS -->
-  <nav id="bottom-navigation" aria-label="Navigation principale">
-    <button type="button" data-go="hub-screen">
-      <span aria-hidden="true">⌂</span>
-      <small>Accueil</small>
-    </button>
-    <button type="button" data-go="week-screen">
-      <span aria-hidden="true">▦</span>
-      <small>Semaine</small>
-    </button>
-    <button type="button" data-go="match-screen">
-      <span aria-hidden="true">⚽</span>
-      <small>Match</small>
-    </button>
-    <button type="button" data-go="career-screen">
-      <span aria-hidden="true">★</span>
-      <small>Carrière</small>
-    </button>
-    <button type="button" data-go="life-screen">
-      <span aria-hidden="true">☻</span>
-      <small>Vie</small>
-    </button>
-  </nav>
+  <footer class="box" style="text-align:center; margin-top:16px;">
+    <small>FOOTBALL LIFE • CAREER MODE</small>
+    <p class="sub-info">Construis ta légende, un match à la fois.</p>
+  </footer>
 
 </div>
 
